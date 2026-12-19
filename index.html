@@ -1,0 +1,67 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DrainShield | Tamil Nadu drainage early warning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">💧 DrainShield</div>
+    <span class="sp"></span>
+    <span id="who"></span>
+    <button id="module">Working Module</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>DrainShield</h1>
+      <p>Drainage monitoring and early warning system</p>
+      <div id="stats" class="grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Live Sensors</h2>
+      <label for="district">District</label>
+      <select id="district"></select>
+
+      <label for="sensor">Sensor</label>
+      <select id="sensor"></select>
+
+      <div class="read">
+        <strong id="distance"></strong>
+        <span id="risk" class="pill"></span>
+      </div>
+
+      <label>
+        <input type="checkbox" id="waste">
+        Waste blocking drain
+      </label>
+
+      <input type="range" id="level" min="20" max="400" value="300">
+      <button id="rain">Play heavy rain</button>
+    </section>
+
+    <section class="card">
+      <h2>Sensor Dashboard</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sensor</th>
+              <th>District</th>
+              <th>Distance</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
