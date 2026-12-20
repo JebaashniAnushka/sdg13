@@ -1,4 +1,7 @@
 /* style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans:wght@400;600&display=swap');
+
 :root {
   --ink: #0a2a2f;
   --bg: #f1f5f6;
@@ -8,7 +11,7 @@
   --brand: #0b6b63;
   --red: #d62f2f;
   --blue: #2f6fdb;
-  --yellow: #f2b705;
+  --yel: #f2b705;
 }
 
 * {
@@ -17,7 +20,7 @@
 
 body {
   margin: 0;
-  font: 15px/1.55 system-ui, sans-serif;
+  font: 15px/1.55 "Noto Sans", system-ui, sans-serif;
   background: var(--bg);
   color: var(--ink);
 }
@@ -25,41 +28,118 @@ body {
 header {
   background: var(--ink);
   color: white;
-  padding: 12px 22px;
+  padding: 10px 22px;
   display: flex;
   align-items: center;
   gap: 12px;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .brand {
-  font-size: 22px;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 21px;
   font-weight: 800;
-}
-
-.sp {
-  flex: 1;
-}
-
-main {
-  max-width: 1160px;
-  margin: auto;
-  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .hero {
   background: var(--ink);
   color: white;
-  padding: 32px;
-  border-radius: 10px;
-  margin-bottom: 16px;
+  padding: 44px 22px 38px;
+}
+
+.hero-inner {
+  max-width: 1160px;
+  margin: 0 auto;
 }
 
 .hero h1 {
-  font-size: clamp(32px, 5vw, 52px);
-  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.hero p {
+  color: #b6d4d5;
+  max-width: 46ch;
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid #2c5961;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 104px;
+}
+
+.chip b {
+  font: 800 24px "Bricolage Grotesque", sans-serif;
+  display: block;
+  line-height: 1.1;
+}
+
+.chip span {
+  font-size: 12px;
+  color: #a9cfd0;
+}
+
+.login {
+  max-width: 1160px;
+  margin: -22px auto 0;
+  padding: 0 18px;
+}
+
+.roles {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-bottom: 16px;
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  background: white;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.role b {
+  font: 800 18px "Bricolage Grotesque", sans-serif;
+}
+
+.role .ri {
+  font-size: 24px;
+}
+
+.role.on {
+  border-color: var(--brand);
+  background: #e7f3f1;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--mute);
 }
 
 .card {
@@ -70,43 +150,23 @@ main {
   margin-bottom: 16px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-.tile {
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.tile b {
-  display: block;
-  font-size: 28px;
-}
-
 label {
   display: block;
-  margin: 10px 0 4px;
+  font-size: 13px;
   color: var(--mute);
+  margin: 10px 0 3px;
 }
 
-select,
-input[type="range"] {
-  width: 100%;
-  margin-bottom: 12px;
-}
-
+input,
 select {
-  padding: 10px;
+  width: 100%;
+  padding: 9px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: white;
+  font: inherit;
 }
 
-button {
+button[type="submit"] {
   background: var(--brand);
   color: white;
   border: 0;
@@ -115,71 +175,11 @@ button {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  margin-top: 12px;
 }
 
-.read {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 12px 0;
-}
-
-#distance {
-  font-size: 30px;
-}
-
-.pill {
-  display: inline-block;
-  border-radius: 99px;
-  padding: 3px 10px;
-  color: white;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.High {
-  background: var(--red);
-}
-
-.Average {
-  background: var(--blue);
-}
-
-.None {
-  background: var(--yellow);
-  color: #2a2100;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  text-align: left;
-  padding: 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-th {
-  color: var(--mute);
-}
-
-@media (max-width: 600px) {
-  main {
-    padding: 10px;
-  }
-
-  .hero {
-    padding: 20px;
-  }
-
-  header {
-    flex-wrap: wrap;
-  }
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #6cc3ba;
+  outline-offset: 1px;
 }
