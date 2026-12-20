@@ -8,59 +8,58 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header>
-    <div class="brand">💧 DrainShield</div>
-    <span class="sp"></span>
-    <span id="who"></span>
-    <button id="module">Working Module</button>
+    <div class="brand">
+      <svg width="22" height="26" viewBox="0 0 22 26">
+        <path d="M11 1C11 1 2 11 2 17a9 9 0 0018 0C20 11 11 1 11 1z"
+              fill="#f2b705"/>
+        <path d="M6 17h10" stroke="#0a2a2f" stroke-width="2.4"/>
+      </svg>
+      DrainShield
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1>DrainShield</h1>
-      <p>Drainage monitoring and early warning system</p>
-      <div id="stats" class="grid"></div>
-    </section>
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Know the drain is blocked before the street floods.</h1>
 
-    <section class="card">
-      <h2>Live Sensors</h2>
-      <label for="district">District</label>
-      <select id="district"></select>
+      <p>
+        Water-level sensors and citizen reports from across Tamil Nadu,
+        in one live view for the municipality.
+      </p>
 
-      <label for="sensor">Sensor</label>
-      <select id="sensor"></select>
+      <div class="chips" id="hc"></div>
+    </div>
+  </section>
 
-      <div class="read">
-        <strong id="distance"></strong>
-        <span id="risk" class="pill"></span>
-      </div>
+  <div class="login">
+    <div class="roles">
+      <button class="role" data-role="citizen">
+        <span class="ri">🏠</span>
+        <b>Citizen</b>
+        <span class="small">Report a blocked drain</span>
+      </button>
 
-      <label>
-        <input type="checkbox" id="waste">
-        Waste blocking drain
-      </label>
+      <button class="role" data-role="worker">
+        <span class="ri">🛠️</span>
+        <b>Worker</b>
+        <span class="small">See and finish your tasks</span>
+      </button>
 
-      <input type="range" id="level" min="20" max="400" value="300">
-      <button id="rain">Play heavy rain</button>
-    </section>
+      <button class="role" data-role="head">
+        <span class="ri">🏛️</span>
+        <b>Municipality head</b>
+        <span class="small">Live sensors, dashboard and team</span>
+      </button>
+    </div>
 
-    <section class="card">
-      <h2>Sensor Dashboard</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Sensor</th>
-              <th>District</th>
-              <th>Distance</th>
-              <th>Risk</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+    <div id="lf" class="card">
+      <p class="small">
+        Choose Citizen, Worker or Municipality head above to log in.
+      </p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
