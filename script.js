@@ -1,38 +1,12 @@
 // script.js
-const RANGE = 400;
+// Standalone homepage preview.
+// Statistics are simulated. Login requires the original application logic.
 
-const districts = [
-  "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore",
-  "Cuddalore", "Dharmapuri", "Dindigul", "Erode",
-  "Kallakurichi", "Kanchipuram", "Kanniyakumari",
-  "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai",
-  "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur",
-  "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem",
-  "Sivagangai", "Tenkasi", "Thanjavur", "Theni",
-  "Thiruvallur", "Tiruvannamalai", "Thiruvarur",
-  "Thoothukudi", "Tiruchirappalli", "Tirunelveli",
-  "Tirupathur", "Tiruppur", "Vellore",
-  "Villupuram", "Virudhunagar"
-];
-
-const streets = [
-  "Anna Salai",
-  "Gandhi Road",
-  "Nehru Street",
-  "Bazaar Street",
-  "Kamarajar Salai",
-  "Bus Stand Road",
-  "Temple Road",
-  "Periyar Street"
-];
-
-const riskLabels = {
-  High: "High risk",
-  Average: "Average risk",
-  None: "No risk"
-};
-
-const $ = id => document.getElementById(id);
+const sensors = Array.from({ length: 318 }, (_, i) => ({
+  id: `ESP32-${String(i + 1).padStart(3, "0")}`,
+  distance: Math.max(20, Math.min(400, 380 - (i * 37 % 210))),
+  waste: i % 11 === 4
+}));
 
 function riskOf(sensor) {
   if (
@@ -42,187 +16,80 @@ function riskOf(sensor) {
     return "High";
   }
 
-  return sensor.distance < RANGE ? "Average" : "None";
+  return sensor.distance < 400 ? "Average" : "None";
 }
 
-function createSensors() {
-  let index = 0;
-
-  return districts.flatMap(district =>
-    streets.map(street => {
-      index++;
-
-      return {
-        id: `ESP32-${String(index).padStart(3, "0")}`,
-        district,
-        street,
-        distance: 150 + Math.floor(Math.random() * 251),
-        waste: index % 11 === 0
-      };
-    })
-  );
-}
-
-const sensors = createSensors();
-
-let selectedSensor = sensors[0];
-let rainTimer = null;
-
-function renderStats() {
-  const counts = {
-    High: 0,
-    Average: 0,
-    None: 0
-  };
+function hero() {
+  const counts = { High: 0, Average: 0, None: 0 };
 
   sensors.forEach(sensor => {
     counts[riskOf(sensor)]++;
   });
 
-  $("stats").innerHTML = `
-    <div class="tile">
-      <b>${sensors.length}</b>
-      Sensors
-    </div>
-
-    <div class="tile">
+  document.getElementById("hc").innerHTML = `
+    <div class="chip">
       <b style="color:#ff7b7b">${counts.High}</b>
-      High risk
+      <span>drains at high risk</span>
     </div>
 
-    <div class="tile">
+    <div class="chip">
       <b style="color:#7fa8ff">${counts.Average}</b>
-      Average risk
+      <span>average risk</span>
     </div>
 
-    <div class="tile">
+    <div class="chip">
       <b style="color:#f2b705">${counts.None}</b>
-      No risk
+      <span>no risk</span>
+    </div>
+
+    <div class="chip">
+      <b>10 mm</b>
+      <span>rain forecast</span>
     </div>
   `;
 }
 
-function renderTable() {
-  $("rows").innerHTML = sensors.map(sensor => {
-    const risk = riskOf(sensor);
+const buttons = document.querySelectorAll("[data-role]");
+const loginForm = document.getElementById("lf");
 
-    return `
-      <tr>
-        <td>${sensor.id}</td>
-        <td>${sensor.district}</td>
-        <td>${sensor.distance} cm</td>
-        <td>
-          <span class="pill ${risk}">
-            ${riskLabels[risk]}
-          </span>
-        </td>
-      </tr>
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("on"));
+    button.classList.add("on");
+
+    const role = button.dataset.role;
+
+    const title = {
+      citizen: "Citizen",
+      worker: "Worker",
+      head: "Municipality head"
+    }[role];
+
+    loginForm.innerHTML = `
+      <h2>${title} login</h2>
+
+      <form id="preview-login">
+        <label for="user-id">User ID</label>
+        <input id="user-id" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               required autocomplete="current-password">
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="small" id="message"></p>
     `;
-  }).join("");
-}
 
-function renderSensor() {
-  const risk = riskOf(selectedSensor);
+    document.getElementById("preview-login")
+      .addEventListener("submit", event => {
+        event.preventDefault();
 
-  $("distance").textContent =
-    selectedSensor.distance >= RANGE
-      ? "Not detected (4 m+)"
-      : `${selectedSensor.distance} cm`;
-
-  $("risk").className = `pill ${risk}`;
-  $("risk").textContent = riskLabels[risk];
-
-  $("level").value = selectedSensor.distance;
-  $("waste").checked = selectedSensor.waste;
-}
-
-function render() {
-  renderStats();
-  renderSensor();
-  renderTable();
-}
-
-function populateSensors() {
-  const district = $("district").value;
-
-  const list = sensors.filter(
-    sensor => sensor.district === district
-  );
-
-  $("sensor").innerHTML = list.map(sensor => `
-    <option value="${sensor.id}">
-      ${sensor.id} · ${sensor.street}
-    </option>
-  `).join("");
-
-  selectedSensor = list[0];
-  renderSensor();
-}
-
-$("district").innerHTML = districts.map(district => `
-  <option>${district}</option>
-`).join("");
-
-$("district").value = "Chennai";
-
-$("district").onchange = populateSensors;
-
-$("sensor").onchange = () => {
-  selectedSensor = sensors.find(
-    sensor => sensor.id === $("sensor").value
-  );
-
-  renderSensor();
-};
-
-$("level").oninput = () => {
-  selectedSensor.distance = Number($("level").value);
-  render();
-};
-
-$("waste").onchange = () => {
-  selectedSensor.waste = $("waste").checked;
-  render();
-};
-
-$("rain").onclick = () => {
-  if (rainTimer) {
-    clearInterval(rainTimer);
-    rainTimer = null;
-    $("rain").textContent = "Play heavy rain";
-    return;
-  }
-
-  $("rain").textContent = "Stop";
-
-  rainTimer = setInterval(() => {
-    selectedSensor.distance = Math.max(
-      20,
-      selectedSensor.distance - 4
-    );
-
-    render();
-
-    if (selectedSensor.distance <= 20) {
-      clearInterval(rainTimer);
-      rainTimer = null;
-      $("rain").textContent = "Play heavy rain";
-    }
-  }, 100);
-};
-
-setInterval(() => {
-  sensors.forEach(sensor => {
-    const change = Math.round(Math.random() * 10 - 5);
-
-    sensor.distance = Math.max(
-      20,
-      Math.min(RANGE, sensor.distance + change)
-    );
+        document.getElementById("message").textContent =
+          "Connect the original DrainShield login logic to enable login.";
+      });
   });
+});
 
-  render();
-}, 3000);
-
-populateSensors();
-render();
+hero();
